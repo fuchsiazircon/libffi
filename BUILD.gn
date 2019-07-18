@@ -35,13 +35,13 @@ group("libffi") {
 config("ffi_headers") {
   visibility = [ ":*" ]
   include_dirs = [ "./include" ]
-  if (target_cpu == "x64") {
+  if (current_cpu == "x64") {
     include_dirs += [
       "./include/x86",
       "${target_gen_dir}/x86",
     ]
   }
-  if (target_cpu == "arm64") {
+  if (current_cpu == "arm64") {
     include_dirs += [
       "./include/arm",
       "${target_gen_dir}/arm",
@@ -64,7 +64,7 @@ source_set("ffi_static") {
     "src/types.c",
   ]
 
-  if (target_cpu == "x64") {
+  if (current_cpu == "x64") {
     include_dirs += [ "./src/x86" ]
     deps = [
       ":target_x86",
@@ -77,7 +77,7 @@ source_set("ffi_static") {
     ]
   }
 
-  if (target_cpu == "arm64") {
+  if (current_cpu == "arm64") {
     include_dirs += [ "./src/arm" ]
     deps = [
       ":target_arm",
