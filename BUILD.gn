@@ -27,9 +27,7 @@
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 group("libffi") {
-  public_deps = [
-    ":ffi_static",
-  ]
+  public_deps = [ ":ffi_static" ]
 }
 
 config("ffi_headers") {
@@ -66,9 +64,7 @@ source_set("ffi_static") {
 
   if (current_cpu == "x64") {
     include_dirs += [ "./src/x86" ]
-    deps = [
-      ":target_x86",
-    ]
+    deps = [ ":target_x86" ]
     sources += [
       "src/x86/ffi64.c",
       "src/x86/ffiw64.c",
@@ -79,30 +75,22 @@ source_set("ffi_static") {
 
   if (current_cpu == "arm64") {
     include_dirs += [ "./src/arm" ]
-    deps = [
-      ":target_arm",
-    ]
+    deps = [ ":target_arm" ]
     sources += [
       "src/arm/ffi.c",
       "src/arm/sysv.S",
     ]
   }
+
+  cflags = [ "-Wno-conversion" ]
 }
 
 copy("target_x86") {
-  sources = [
-    "src/x86/ffitarget.h",
-  ]
-  outputs = [
-    "${target_gen_dir}/x86/ffitarget.h",
-  ]
+  sources = [ "src/x86/ffitarget.h" ]
+  outputs = [ "${target_gen_dir}/x86/ffitarget.h" ]
 }
 
 copy("target_arm") {
-  sources = [
-    "src/arm/ffitarget.h",
-  ]
-  outputs = [
-    "${target_gen_dir}/arm/ffitarget.h",
-  ]
+  sources = [ "src/arm/ffitarget.h" ]
+  outputs = [ "${target_gen_dir}/arm/ffitarget.h" ]
 }
