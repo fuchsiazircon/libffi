@@ -41,10 +41,20 @@ config("ffi_headers") {
   }
   if (current_cpu == "arm64") {
     include_dirs += [
-      "./include/arm",
-      "${target_gen_dir}/arm",
+      "./include/aarch64",
+      "${target_gen_dir}/aarch64",
     ]
   }
+}
+
+config("ffi_static_config") {
+  cflags = [
+    # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
+    "-Wno-conversion",
+
+    # For asm keyword in src/aarch64/ffi.c
+    "-std=gnu11",
+  ]
 }
 
 source_set("ffi_static") {
@@ -74,16 +84,16 @@ source_set("ffi_static") {
   }
 
   if (current_cpu == "arm64") {
-    include_dirs += [ "./src/arm" ]
-    deps = [ ":target_arm" ]
+    include_dirs += [ "./src/aarch64" ]
+    defines = [ "_GNU_SOURCE" ]
+    deps = [ ":target_aarch64" ]
     sources += [
-      "src/arm/ffi.c",
-      "src/arm/sysv.S",
+      "src/aarch64/ffi.c",
+      "src/aarch64/sysv.S",
     ]
   }
 
-  # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
-  cflags = [ "-Wno-conversion" ]
+  configs += [ ":ffi_static_config" ]
 }
 
 copy("target_x86") {
@@ -91,7 +101,7 @@ copy("target_x86") {
   outputs = [ "${target_gen_dir}/x86/ffitarget.h" ]
 }
 
-copy("target_arm") {
-  sources = [ "src/arm/ffitarget.h" ]
-  outputs = [ "${target_gen_dir}/arm/ffitarget.h" ]
+copy("target_aarch64") {
+  sources = [ "src/aarch64/ffitarget.h" ]
+  outputs = [ "${target_gen_dir}/aarch64/ffitarget.h" ]
 }
