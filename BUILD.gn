@@ -51,6 +51,8 @@ config("ffi_static_config") {
   cflags = [
     # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
     "-Wno-conversion",
+    "-Wno-null-pointer-arithmetic",
+    "-Wno-sign-compare",
 
     # For asm keyword in src/aarch64/ffi.c
     "-std=gnu11",
@@ -68,6 +70,7 @@ source_set("ffi_static") {
   ]
 
   sources = [
+    "src/closures.c",
     "src/prep_cif.c",
     "src/types.c",
   ]
