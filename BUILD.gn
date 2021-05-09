@@ -51,6 +51,7 @@ config("ffi_static_config") {
   cflags = [
     # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
     "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
     "-Wno-null-pointer-arithmetic",
     "-Wno-sign-compare",
 
