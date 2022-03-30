@@ -54,6 +54,7 @@ config("ffi_static_config") {
     "-Wno-implicit-fallthrough",
     "-Wno-null-pointer-arithmetic",
     "-Wno-sign-compare",
+    "-Wno-unused-but-set-variable",
 
     # For asm keyword in src/aarch64/ffi.c
     "-std=gnu11",
