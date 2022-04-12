@@ -59,6 +59,8 @@ config("ffi_static_config") {
     # For asm keyword in src/aarch64/ffi.c
     "-std=gnu11",
   ]
+
+  cflags_c = [ "-Wno-strict-prototypes" ]
 }
 
 source_set("ffi_static") {
